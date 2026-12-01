@@ -1,0 +1,575 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tet" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ profile.full_name }} - Portofóliu</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+  // Ikon aplikasaun ba skill ida-idak
+  (function () {
+    var icons = {
+      'python':      ['devicon-python-plain colored',       '#3776ab'],
+      'django':      ['devicon-django-plain',               '#44b78b'],
+      'html':        ['devicon-html5-plain colored',        '#e44d26'],
+      'html5':       ['devicon-html5-plain colored',        '#e44d26'],
+      'css':         ['devicon-css3-plain colored',         '#1572b6'],
+      'css3':        ['devicon-css3-plain colored',         '#1572b6'],
+      'javascript':  ['devicon-javascript-plain colored',   '#f7df1e'],
+      'js':          ['devicon-javascript-plain colored',   '#f7df1e'],
+      'mysql':       ['devicon-mysql-plain colored',        '#00758f'],
+      'php':         ['devicon-php-plain colored',          '#777bb3'],
+      'bootstrap':   ['devicon-bootstrap-plain colored',    '#7952b3'],
+      'java':        ['devicon-java-plain colored',         '#f89820'],
+      'c++':         ['devicon-cplusplus-plain colored',    '#00599c'],
+      'c#':          ['devicon-csharp-plain colored',       '#9b4f96'],
+      'c':           ['devicon-c-plain colored',            '#5c6bc0'],
+      'react':       ['devicon-react-original colored',     '#61dafb'],
+      'laravel':     ['devicon-laravel-plain colored',      '#ff2d20'],
+      'git':         ['devicon-git-plain colored',          '#f05032'],
+      'github':      ['devicon-github-original',            '#6e5494'],
+      'nodejs':      ['devicon-nodejs-plain colored',       '#339933'],
+      'node.js':     ['devicon-nodejs-plain colored',       '#339933'],
+      'flutter':     ['devicon-flutter-plain colored',      '#02569b'],
+      'figma':       ['devicon-figma-plain colored',        '#f24e1e'],
+      'photoshop':   ['devicon-photoshop-plain colored',    '#31a8ff'],
+      'linux':       ['devicon-linux-plain',                '#e0a800'],
+      'mongodb':     ['devicon-mongodb-plain colored',      '#47a248'],
+      'postgresql':  ['devicon-postgresql-plain colored',   '#336791'],
+      'sqlite':      ['devicon-sqlite-plain colored',       '#0f80cc'],
+      'typescript':  ['devicon-typescript-plain colored',   '#3178c6'],
+      'vscode':      ['devicon-vscode-plain colored',       '#007acc'],
+      'excel':       ['bi bi-file-earmark-excel-fill',      '#217346'],
+      'word':        ['bi bi-file-earmark-word-fill',       '#2b579a'],
+      'powerpoint':  ['bi bi-file-earmark-ppt-fill',        '#d24726'],
+      'microsoft office': ['bi bi-microsoft',               '#d83b01'],
+      'office':      ['bi bi-microsoft',                    '#d83b01']
+    };
+
+    document.querySelectorAll('.skill-card').forEach(function (card) {
+      var name = (card.dataset.name || '').trim().toLowerCase();
+      var found = icons[name];
+      if (!found) return;
+      var holder = card.querySelector('.skill-icon');
+      holder.innerHTML = '<i class="' + found[0] + '"></i>';
+      holder.style.color = found[1];
+    });
+  })();
+</script>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#menu" data-bs-offset="120" tabindex="0">
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <span class="brand-dot"></span>{{ profile.full_name }}
+    </a>
+    <button class="navbar-toggler border-0 shadow-none" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
+      <i class="bi bi-list fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">Kona-ba Ha'u</a></li>
+        <li class="nav-item"><a class="nav-link" href="#education">Edukasaun</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projetu</a></li>
+        {% if experiences %}
+        <li class="nav-item"><a class="nav-link" href="#experience">Esperiensia</a></li>
+        {% endif %}
+                <li class="nav-item"><a class="nav-link" href="#contact">Kontaktu</a></li>
+
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+         <a class="nav-link nav-admin" href="/dashboard/">
+            <i class="bi bi-speedometer2 me-1"></i>Admin
+          </a>
+        </li>
+        <li class="nav-item">
+          <form method="post" action="{% url 'logout' %}" class="d-inline">
+            {% csrf_token %}
+            <button type="submit" class="nav-link nav-logout border-0">
+              <i class="bi bi-box-arrow-right me-1"></i>Logout
+            </button>
+          </form>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link nav-login" href="/admin/login/?next=/">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+          </a>
+        </li>
+        {% endif %}
+
+        <li class="nav-item ms-lg-2">
+          <button class="theme-btn" id="themeToggle" aria-label="Troka tema">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+        </li>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HOME / HERO ============ -->
+<!-- ============ HOME / HERO ============ -->
+<section id="home" class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="hero-grid"></div>
+
+  <div class="container position-relative">
+    <div class="row align-items-center g-5 hero-row">
+
+      <!-- TEKSTO -->
+      <div class="col-lg-7 order-2 order-lg-1 hero-text">
+        <span class="hero-badge reveal">
+          <span class="pulse-dot"></span> Disponivel ba oportunidade foun
+        </span>
+        <p class="hero-hello reveal">👋 Ola, Hau mak</p>
+        <h1 class="hero-name reveal">{{ profile.full_name }}</h1>
+        <h2 class="hero-title reveal">
+          Hau mak <span class="typing" id="typing"></span><span class="cursor">|</span>
+        </h2>
+        <p class="hero-intro reveal">{{ profile.short_intro }}</p>
+
+        <div class="hero-buttons reveal">
+          <a href="#contact" class="btn-main"><i class="bi bi-send-fill me-2"></i>Kontaktu Hau</a>
+          <a href="#projects" class="btn-ghost"><i class="bi bi-grid-fill me-2"></i>Haree Projetu</a>
+        </div>
+
+        <div class="hero-stats reveal">
+          <div class="stat"><strong>{{ projects|length }}</strong><span>Projetu</span></div>
+          <div class="stat"><strong>{{ skills|length }}</strong><span>Skills</span></div>
+          <div class="stat"><strong>{{ educations|length }}</strong><span>Edukasaun</span></div>
+        </div>
+      </div>
+
+      <!-- FOTO -->
+      <div class="col-lg-5 order-1 order-lg-2 text-center">
+        <div class="hero-photo reveal">
+          <div class="photo-glow"></div>
+          <div class="photo-frame">
+            {% if profile.photo %}
+              <img src="{{ profile.photo.url }}" alt="{{ profile.full_name }}">
+            {% else %}
+              <div class="photo-empty"><i class="bi bi-person-fill"></i></div>
+            {% endif %}
+          </div>
+          <div class="float-badge fb-1"><i class="devicon-python-plain colored"></i> Python</div>
+          <div class="float-badge fb-2"><i class="devicon-django-plain"></i> Django</div>
+          <div class="float-badge fb-3"><i class="devicon-mysql-plain colored"></i> MySQL</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+    <a href="#about" class="scroll-down" aria-label="Scroll"><i class="bi bi-chevron-double-down"></i></a>
+</section>
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Kona-ba Ha'u</span>
+      <h2 class="section-title">Hatene <span>Di'ak Liu</span> Hau</h2>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-7 reveal">
+        <div class="glass-card h-100">
+          <h4 class="mb-3"><i class="bi bi-person-lines-fill me-2 text-grad"></i>Biografia</h4>
+
+          <div class="bio-wrap">
+            {% if profile.about_photo %}
+            <div class="bio-photo">
+              <img src="{{ profile.about_photo.url }}" alt="{{ profile.full_name }}">
+            </div>
+            {% endif %}
+            <div class="bio-text">
+              <p class="lh-lg mb-3">{{ profile.biography }}</p>
+              {% if profile.description %}
+              <p class="lh-lg mb-0 muted">{{ profile.description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 reveal">
+        <div class="glass-card h-100">
+          <h4 class="mb-4"><i class="bi bi-info-circle-fill me-2 text-grad"></i>Informasaun</h4>
+          <ul class="info-list">
+            {% if profile.birth_date %}
+            <li>
+              <i class="bi bi-calendar-heart"></i>
+              <div><small>Data moris</small><strong>{{ profile.birth_date|date:"d F Y" }}</strong></div>
+            </li>
+            {% endif %}
+            <li>
+              <i class="bi bi-geo-alt-fill"></i>
+              <div><small>Fatin moris</small><strong>{{ profile.address }}</strong></div>
+            </li>
+            <li>
+              <i class="bi bi-envelope-fill"></i>
+              <div><small>Email</small><strong>{{ profile.email }}</strong></div>
+            </li>
+            <li>
+              <i class="bi bi-telephone-fill"></i>
+              <div><small>Telefone</small><strong>{{ profile.phone }}</strong></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education" class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Edukasaun</span>
+      <h2 class="section-title">Istória <span>Edukasaun</span></h2>
+    </div>
+
+    <div class="timeline">
+      {% for e in educations %}
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"><i class="bi bi-mortarboard-fill"></i></div>
+        <div class="timeline-card">
+          <span class="year-badge">{{ e.start_year }} - {{ e.end_year|default:"Agora" }}</span>
+          <h5>{{ e.institution }}</h5>
+          <p class="mb-0 muted">{{ e.level }}</p>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center muted">Seidauk iha dadus edukasaun.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Skills</span>
+      <h2 class="section-title">Abilidade <span>Teknolojia</span></h2>
+    </div>
+
+    <div class="row g-4">
+      {% for s in skills %}
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="skill-card" data-name="{{ s.name }}">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <span class="skill-icon"><i class="bi bi-code-slash"></i></span>
+              <h6 class="mb-0 fw-semibold">{{ s.name }}</h6>
+            </div>
+            <span class="skill-percent">{{ s.level }}%</span>
+          </div>
+          <div class="skill-bar"><span data-level="{{ s.level }}"></span></div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center muted">Seidauk iha dadus skills.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Projetu</span>
+      <h2 class="section-title">Projetu <span>Ne'ebé Dezenvolve</span></h2>
+    </div>
+
+    <div class="row g-4">
+      {% for p in projects %}
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="project-card">
+          <div class="project-img">
+            {% if p.image %}
+              <img src="{{ p.image.url }}" alt="{{ p.title }}">
+            {% else %}
+              <div class="project-placeholder"><i class="bi bi-laptop"></i></div>
+            {% endif %}
+          </div>
+          <div class="project-body">
+            <h5>{{ p.title }}</h5>
+            <p class="muted">{{ p.description|truncatechars:140 }}</p>
+            <div class="tech"><i class="bi bi-cpu me-1"></i>{{ p.technologies }}</div>
+            {% if p.link %}
+            <a href="{{ p.link }}" target="_blank" rel="noopener" class="btn-main btn-sm-custom mt-3">
+              Haree Projetu <i class="bi bi-box-arrow-up-right ms-1"></i>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center muted">Seidauk iha projetu.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+{% if experiences %}
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Esperiensia</span>
+      <h2 class="section-title">Esperiensia <span>Servisu</span></h2>
+    </div>
+
+    <div class="timeline">
+      {% for x in experiences %}
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"><i class="bi bi-briefcase-fill"></i></div>
+        <div class="timeline-card">
+          <span class="year-badge">{{ x.start_date|date:"M Y" }} - {% if x.end_date %}{{ x.end_date|date:"M Y" }}{% else %}Agora{% endif %}</span>
+          <h5>{{ x.position }}</h5>
+          <p class="company mb-2">{{ x.company }}</p>
+          <p class="mb-0 muted">{{ x.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Kontaktu</span>
+      <h2 class="section-title">Mai <span>Konversa</span> Ho Hau</h2>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 reveal">
+        <div class="glass-card h-100">
+          <h5 class="mb-4">Informasaun Kontaktu</h5>
+          <ul class="info-list">
+            <li><i class="bi bi-envelope-fill"></i><div><small>Email</small><strong>{{ profile.email }}</strong></div></li>
+            <li><i class="bi bi-telephone-fill"></i><div><small>Telefone</small><strong>{{ profile.phone }}</strong></div></li>
+            <li><i class="bi bi-geo-alt-fill"></i><div><small>Fatin</small><strong>{{ profile.address }}</strong></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6 reveal">
+        <div class="glass-card">
+          {% for m in messages %}
+            <div class="alert alert-success d-flex align-items-center">
+              <i class="bi bi-check-circle-fill me-2"></i>{{ m }}
+            </div>
+          {% endfor %}
+          <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3">{{ field }}</div>
+            {% endfor %}
+            <button type="submit" class="btn-main w-100 justify-content-center">
+              <i class="bi bi-send-fill me-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container text-center">
+    <p class="mb-1 fw-semibold">{{ profile.full_name }}</p>
+    <small>&copy; <span id="year"></span> Direitu hotu rai ona. Halo ho <i class="bi bi-heart-fill text-danger"></i> uza Django</small>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Fila ba leten"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Tinan iha footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Navbar muda bainhira scroll + botaun ba leten
+  var nav = document.getElementById('mainNav');
+  var toTop = document.getElementById('toTop');
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Taka menu mobile bainhira klik link
+  document.querySelectorAll('#menu .nav-link').forEach(function (l) {
+    l.addEventListener('click', function () {
+      var m = document.getElementById('menu');
+      if (m.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(m).hide();
+    });
+  });
+
+  // Animasaun reveal + progress bar
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add('show');
+        en.target.querySelectorAll('.skill-bar span').forEach(function (b) {
+          b.style.width = b.dataset.level + '%';
+        });
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+  // Troka tema (light / dark)
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  function setIcon() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.innerHTML = dark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-stars-fill"></i>';
+  }
+  setIcon();
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    setIcon();
+  });
+</script>
+<script>
+  // Menu separadu: hatudu seksaun ida de'it
+  (function () {
+    var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+    var ids = sections.map(function (s) { return s.id; });
+    var links = document.querySelectorAll('#menu .nav-link[href^="#"]');
+
+    function show(id) {
+      if (ids.indexOf(id) === -1) id = 'home';
+      sections.forEach(function (s) {
+        s.style.display = (s.id === id) ? '' : 'none';
+      });
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    // Klik link hotu ne'ebé ba seksaun (menu, botaun hero, seta)
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href').substring(1);
+        if (!id || ids.indexOf(id) === -1) return;
+        e.preventDefault();
+        history.pushState(null, '', '#' + id);
+        show(id);
+      });
+    });
+
+    // Botaun Back/Forward iha browser
+    window.addEventListener('popstate', function () {
+      show(location.hash.substring(1));
+    });
+
+    // Bainhira loke pájina: hatudu seksaun husi URL, ka Home
+    show(location.hash.substring(1) || 'home');
+  })();
+</script>
+<script>
+  // Ikon aplikasaun ba skill ida-idak
+  (function () {
+    var icons = {
+      'python':      ['devicon-python-plain colored',     '#3776ab'],
+      'django':      ['devicon-django-plain',             '#44b78b'],
+      'html':        ['devicon-html5-plain colored',      '#e44d26'],
+      'html5':       ['devicon-html5-plain colored',      '#e44d26'],
+      'css':         ['devicon-css3-plain colored',       '#1572b6'],
+      'css3':        ['devicon-css3-plain colored',       '#1572b6'],
+      'javascript':  ['devicon-javascript-plain colored', '#e5b800'],
+      'js':          ['devicon-javascript-plain colored', '#e5b800'],
+      'mysql':       ['devicon-mysql-plain colored',      '#00758f'],
+      'php':         ['devicon-php-plain colored',        '#777bb3'],
+      'bootstrap':   ['devicon-bootstrap-plain colored',  '#7952b3'],
+      'java':        ['devicon-java-plain colored',       '#f89820'],
+      'c++':         ['devicon-cplusplus-plain colored',  '#00599c'],
+      'c#':          ['devicon-csharp-plain colored',     '#9b4f96'],
+      'c':           ['devicon-c-plain colored',          '#5c6bc0'],
+      'react':       ['devicon-react-original colored',   '#61dafb'],
+      'laravel':     ['devicon-laravel-plain colored',    '#ff2d20'],
+      'git':         ['devicon-git-plain colored',        '#f05032'],
+      'github':      ['devicon-github-original',          '#6e5494'],
+      'nodejs':      ['devicon-nodejs-plain colored',     '#339933'],
+      'flutter':     ['devicon-flutter-plain colored',    '#02569b'],
+      'figma':       ['devicon-figma-plain colored',      '#f24e1e'],
+      'photoshop':   ['devicon-photoshop-plain colored',  '#31a8ff'],
+      'linux':       ['devicon-linux-plain',              '#e0a800'],
+      'mongodb':     ['devicon-mongodb-plain colored',    '#47a248'],
+      'postgresql':  ['devicon-postgresql-plain colored', '#336791'],
+      'sqlite':      ['devicon-sqlite-plain colored',     '#0f80cc'],
+      'typescript':  ['devicon-typescript-plain colored', '#3178c6'],
+      'excel':       ['bi bi-file-earmark-excel-fill',    '#217346'],
+      'word':        ['bi bi-file-earmark-word-fill',     '#2b579a'],
+      'powerpoint':  ['bi bi-file-earmark-ppt-fill',      '#d24726'],
+      'canva':       ['bi bi-palette-fill',               '#00c4cc']
+    };
+
+    document.querySelectorAll('.skill-card').forEach(function (card) {
+      var name = (card.dataset.name || '').trim().toLowerCase();
+      var found = icons[name];
+      if (!found) return;
+      var holder = card.querySelector('.skill-icon');
+      holder.innerHTML = '<i class="' + found[0] + '"></i>';
+      holder.style.color = found[1];
+    });
+  })();
+</script>
+<script>
+  // Typing effect iha Home
+  (function () {
+    var words = ['Estudante Enjenaria Informatika', 'Web Developer', 'Python & Django Learner', 'Kreativu no Ho Pasiensia'];
+    var el = document.getElementById('typing');
+    if (!el) return;
+    var w = 0, c = 0, del = false;
+    function tick() {
+      var word = words[w];
+      el.textContent = word.substring(0, c);
+      if (!del && c < word.length) { c++; setTimeout(tick, 80); }
+      else if (!del) { del = true; setTimeout(tick, 1600); }
+      else if (c > 0) { c--; setTimeout(tick, 40); }
+      else { del = false; w = (w + 1) % words.length; setTimeout(tick, 300); }
+    }
+    tick();
+  })();
+</script>
+</body>
+</html>

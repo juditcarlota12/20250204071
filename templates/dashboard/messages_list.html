@@ -1,0 +1,31 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Mensajen{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Mensajen</h1></div>
+
+<div class="table-card">
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr><th>Naran</th><th>Assuntu</th><th>Data</th><th>Status</th><th class="text-end">Asaun</th></tr>
+      </thead>
+      <tbody>
+        {% for m in items %}
+        <tr class="{% if not m.is_read %}unread{% endif %}">
+          <td>{{ m.name }}<br><small class="muted-s">{{ m.email }}</small></td>
+          <td>{{ m.subject }}</td>
+          <td>{{ m.created_at|date:"d M Y, H:i" }}</td>
+          <td>{% if m.is_read %}<span class="pill read">Lee ona</span>{% else %}<span class="pill new">Foun</span>{% endif %}</td>
+          <td class="actions">
+            <a class="btn-edit" href="{% url 'dashboard_message' m.pk %}"><i class="bi bi-eye"></i> Haree</a>
+            <a class="btn-del" href="{% url 'dashboard_message_delete' m.pk %}"><i class="bi bi-trash"></i> Hamoos</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="empty">Seidauk iha mensajen.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

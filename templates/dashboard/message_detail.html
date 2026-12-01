@@ -1,0 +1,18 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Mensajen{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Mensajen</h1></div>
+
+<div class="table-card form-card">
+  <p class="mb-1"><strong>Husi:</strong> {{ obj.name }} ({{ obj.email }})</p>
+  <p class="mb-1"><strong>Assuntu:</strong> {{ obj.subject }}</p>
+  <p class="mb-3"><strong>Data:</strong> {{ obj.created_at|date:"d M Y, H:i" }}</p>
+  <div class="msg-box">{{ obj.message|linebreaksbr }}</div>
+
+  <div class="form-actions mt-4">
+    <a class="btn-add" href="mailto:{{ obj.email }}?subject=Re: {{ obj.subject|urlencode }}"><i class="bi bi-reply-fill"></i> Responde</a>
+    <a class="btn-del" href="{% url 'dashboard_message_delete' obj.pk %}"><i class="bi bi-trash"></i> Hamoos</a>
+    <a class="btn-cancel" href="{% url 'dashboard_messages' %}">Fila</a>
+  </div>
+</div>
+{% endblock %}

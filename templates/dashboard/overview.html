@@ -1,0 +1,41 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Rezumu{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Rezumu</h1></div>
+
+<div class="stat-grid">
+  {% for c in cards %}
+  <a class="stat-card" href="{% url 'dashboard_list' c.key %}">
+    <i class="bi {{ c.icon }}"></i>
+    <strong>{{ c.count }}</strong>
+    <span>{{ c.title }}</span>
+  </a>
+  {% endfor %}
+  <div class="stat-card alt">
+    <i class="bi bi-envelope-fill"></i>
+    <strong>{{ unread }}</strong>
+    <span>Mensajen foun</span>
+  </div>
+</div>
+
+<div class="table-card mt-4">
+  <h3 class="card-title">Mensajen Ikus</h3>
+  <div class="table-responsive">
+    <table>
+      <thead><tr><th>Naran</th><th>Email</th><th>Assuntu</th><th>Mensajen</th></tr></thead>
+      <tbody>
+        {% for m in recent_messages %}
+        <tr>
+          <td>{{ m.name }}</td>
+          <td>{{ m.email }}</td>
+          <td>{{ m.subject }}</td>
+          <td>{{ m.message|truncatechars:60 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="empty">Seidauk iha mensajen.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

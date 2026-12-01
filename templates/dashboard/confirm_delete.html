@@ -1,0 +1,16 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Hamoos{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Hamoos {{ cfg.title }}</h1></div>
+
+<div class="table-card form-card">
+  <p class="mb-4">Ita hakarak hamoos <strong>"{{ obj }}"</strong>? Asaun ne'e la bele fila fali.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn-del solid"><i class="bi bi-trash"></i> Sim, hamoos</button>
+      <a href="{% url 'dashboard_list' section %}" class="btn-cancel">Kansela</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
